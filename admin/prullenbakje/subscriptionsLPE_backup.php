@@ -1,0 +1,221 @@
+<?php
+require('../modules/PHPMailer/PHPMailerAutoload.php');
+
+date_default_timezone_set('Europe/Amsterdam');
+if(empty($_GET['lang'])){
+	$_GET['lang'] = 'nl';
+}
+
+
+function sendEmail ($firstName,$lastName,$email,$prepaidCode,$lang){
+
+
+	require('../conf/db_pdo_connect.php');
+	/**GET CV INfO FROM DB**/
+	$mailQuery = $db -> prepare('SELECT * FROM mails WHERE type=? AND lang =?');
+
+	//	Run query
+	$mailQuery-> execute(array('sendCode',$lang));
+
+	$codeMail = $mailQuery-> fetch(PDO::FETCH_ASSOC);
+
+	if ($lang == 'en') {
+		$firstWord = 'Dear';
+	} else {
+		$firstWord = 'Geachte';
+	}
+
+	$prepaidCode = $prepaidCode;
+	$emailPreText = '<p>' . $firstWord . ' '.$firstName.' '.$lastName.'</p>';
+	//include('mail/sendCode.php');
+
+	$mail = new PHPMailer;
+	$mail->setFrom('info@atc-comm.com', 'Richard Meinders');
+	$mail->addAddress($email, $firstName.' '.$lastName);     // Add a recipient
+
+	//Add attachment
+	//$mail->AddAttachment("mail/attachments/Steen Sandal.pdf");
+	//$mail->AddAttachment("mail/attachments/Nyt LPA cert. ulrik.pdf");
+	//$mail->AddAttachment("mail/attachments/LPA Wind Andersen.pdf");
+	//$mail->AddAttachment("mail/attachments/LPA Tamsen.pdf");
+	//$mail->AddAttachment("mail/attachments/caa approval Aviation eLearning ApS.pdf");
+
+
+	$mail->Subject = $codeMail['subject'];
+	//$mail->Body    = $mailContent;
+	$mail->Body = '<div style="background:white;border:1px solid #ededed;border-radius:5px;width:94%;padding:2%;margin-bottom:20px;">'.$emailPreText.''.str_replace("**$**prepaidCode**$**",'<strong>'.$prepaidCode.'</strong>',$codeMail['content']).'</div><div style="width:94%; background-color:#f4f4f4; padding:2%; border-radius:4px;"><p>
+<strong>ATC-Comm</strong><br>
+Aviation Communication and ICAO aviation language testing<br>
+JAR training facility RT NL-RTF-301/1<br>
+Dutch Chamber of Commerce Number 0112 1749<br>
+info@atc-comm.com<br>
+www.atc-comm.com<br>
++31 (0) 514 - 533 755<br>
++31 (0)6 - 549 11905<br>
+Straatweg 17 8531 PX<br>
+Lemmer The Netherlands<br>
+</p></div>
+
+
+<p style="font-size:0.7em;">
+This e-mail and any attachment is intended for the addressee(s) only. If you have received this e-mail by mistake please notify the sender by return e-mail, and delete this e-mail. Unauthorised use, disclosure or copying of this e-mail and any attachment is prohibited. Opinions, conclusions and other information in this message that do not relate to the official business of Air Traffic Control – Communication (ATC-Comm) shall be understood as neither given nor endorsed by it. ATC-Comm shall not be liable for the incorrect or incomplete transmission of this e-mail or any attachment, nor responsible for any delay in receipt.
+</p>';
+	$mail->AltBody = 'This is the body in plain text for non-HTML mail clients';
+
+	if($mail->send()) {
+		echo '<div class="actionMessage goodMessage">De email is succesvol verzonden</div>';
+	}else {
+		echo '<div class="actionMessage errorMessage">Helaas, er ging iets mis</div>';
+	}
+
+}
+
+
+if(isset($_POST['save'])){
+
+
+	$sql = "UPDATE lpe_customers SET firstName = ?,
+				lastName = ?,
+				email = ?,
+				country = ?,
+				address = ?,
+				zipCode = ?,
+				city = ?,
+				code = ?,
+				lang = ?
+
+				WHERE id = ?";
+
+
+	$stmt = $db->prepare($sql);
+	$stmt->execute(array($_POST['firstName'],$_POST['lastName'],$_POST['email'],$_POST['country'],$_POST['address'],$_POST['zipCode'],$_POST['city'],$_POST['code'],$_POST['lang'],$_POST['id']));
+	$affected_rows = $stmt->rowCount();
+
+	if($affected_rows == 1){
+		$message = '<div class="actionMessage goodMessage">Klant opgeslagen</div>';
+	}
+}
+
+if(isset($_GET['customer'])){
+	echo '<div class="row"><a class="blueButton" href="'.$base_url.'/website/admin/login.php?page=subscriptionsLPE&lang='.$_GET['lang'].'">Terug</a></div>';
+
+	/**GET LPE-ITEMS FROM DB**/
+	$customerQuery = $db -> prepare('SELECT id,firstName,lastName,email,country,address,zipCode,city,code,lang FROM lpe_customers WHERE id =?');
+	//	Run query
+	$customerQuery-> execute(array($_GET['customer']));
+	$customer = $customerQuery-> fetch(PDO::FETCH_ASSOC);
+
+	if($_GET['action']=='sendCode' AND !empty($customer['code'])){
+
+		if ($customer['lang'] == 'en') {
+			$mailLanguage = 'en';
+		} else {
+			$mailLanguage = 'nl';
+		}
+
+		sendEmail($customer['firstName'],$customer['lastName'],$customer['email'],$customer['code'],$mailLanguage);
+
+	} elseif ($_GET['action']=='sendCode' AND empty($customer['code'])) {
+		echo '<div class="actionMessage errorMessage">Er is geen code ingevuld, sla het formulier op, alvorens een code te verzenden.</div>';
+	}
+
+
+	echo '<div class="editorAreaCenter">';
+	//print_r($pageItems);
+	if(isset($message)){
+		echo $message;
+	}
+
+
+	$languages['nl'] = 'Nederlands';
+	$languages['en'] = 'Engels';
+	$languages['nb'] = 'Niet bekend (standaard NL)';
+
+	echo '<form class="editorForm"  method="POST" action="'.$base_url.'/website/admin/login.php?page=subscriptionsLPE&lang='.$_GET['lang'].'&customer='.$_GET['customer'].'">
+	<ul>
+		<li>
+			<label>VOORNAAM</label>
+			<input type="text" name="firstName" value="'.$customer['firstName'].'">
+			<input type="hidden" name="id" value="'.$customer['id'].'">
+		</li><li>
+			<label>ACHTERNAAM</label>
+			<input type="text" name="lastName" value="'.$customer['lastName'].'">
+		</li><li>
+				<label>EMAIL</label>
+				<input type="text" name="email" value="'.$customer['email'].'">
+		</li><li>
+				<label>LAND</label>
+				<input type="text" name="country" value="'.$customer['country'].'">
+		</li><li>
+				<label>ADRES</label>
+				<input type="text" name="address" value="'.$customer['address'].'">
+		</li><li>
+				<label>POSTCODE</label>
+<input type="text" name="zipCode" value="'.$customer['zipCode'].'">
+		</li><li>
+				<label>WOONPLAATS</label>
+<input type="text" name="city" value="'.$customer['city'].'">
+		</li><li>
+<label>TAAL</label>
+<select name="lang">';
+foreach ($languages as $langIdent => $langName) {
+	if ($langIdent == $customer['lang']) {
+		$selected = 'SELECTED';
+	} elseif ($langIdent == 'nb' AND empty($customer['lang'])) {
+		$selected = 'SELECTED';
+	}else {
+		$selected = '';
+	}
+	echo '<option ' . $selected . ' value="' . $langIdent . '">' . $langName . '</option>';
+}
+echo'</select>
+		</li><li>
+<label>PREPAID CODE</label>
+<input type="text" name="code" value="'.$customer['code'].'">
+		</li>
+<li>
+			<input type="submit" value="Opslaan" name="save">
+			<input type="button" value="Code Verzenden" name="sendCode"  class="sendCode" onClick="confirmSendCode('.$_GET['customer'].',\'subscriptionsLPE\')">
+			<input type="button" value="Verwijderen" name="deleteCustomer" class="delete" onClick="confirmDeleteCustomer('.$_GET['customer'].',\'subscriptionsLPE\')">
+		</li>
+	</ul>
+			</form>
+			';
+	echo '</div>';
+
+}
+else {
+	echo '<div class="row"><a class="blueButton" href="'.$base_url.'/website/admin/login.php">Terug</a></div>';
+
+	if(($_GET['object'])) {
+		$sql = "DELETE FROM lpe_customers WHERE id = ?";
+
+		$stmt = $db->prepare($sql);
+		$stmt->execute(array($_GET['object']));
+		$affected_rows = $stmt->rowCount();
+
+		if($affected_rows == 1){
+			echo '<div class="actionMessage goodMessage">Klant succesvol verwijderd</div>';
+		}
+	}
+
+
+	/**GET CUSTOMERS FROM DB**/
+	$customerQuery = $db -> prepare('SELECT id,firstName,lastName,email,address,zipCode,city,code,register_time FROM lpe_customers order by register_time DESC');
+	//	Run query
+	$customerQuery-> execute(array());
+	$customer = $customerQuery-> fetchAll(PDO::FETCH_ASSOC);
+
+
+	echo '<table class="faq">
+	<tr><th>Voornaam</th><th>Achternaam</th><th>Plaats</th><th>Code</th><th>Registratie tijd</th></tr>';
+	foreach ($customer as $key => $customerItem) {
+		echo '<tr>
+				<td><a href="'.$base_url.'/website/admin/login.php?page=subscriptionsLPE&customer='.$customerItem['id'].'">'.$customerItem['firstName'].'</a></td><td><a href="'.$base_url.'/website/admin/login.php?page=subscriptionsLPE&customer='.$customerItem['id'].'">'.$customerItem['lastName'].'</a></td><td>'.$customerItem['city'].'</td><td>'.$customerItem['code'].'</td><td>'.date("d-m-Y H:i",$customerItem['register_time']).'</td>
+			</tr>';
+	}
+	echo '</table>';
+}
+echo '';
+
+?>

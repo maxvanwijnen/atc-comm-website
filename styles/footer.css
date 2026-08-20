@@ -1,0 +1,130 @@
+.footer .footer_column {
+	background:;
+	width:300px;
+	display:inline-block;
+	vertical-align:top;
+	font-style:Italic;
+	font-weight:bold;
+}
+
+.footer .footer_column ul {
+	padding:0px;
+	margin-top:0px;
+	margin-left:5px;
+}
+.footer .footer_column img {
+	float:left;
+}
+.footer .send_message {
+	width:100%;
+	margin:0 auto;
+}
+
+.footer .send_message ul, .footer .send_message li, .footer .send_message li input {
+	width:100%;
+}
+
+.footer .send_message li input {
+	background:#004A6B;
+	padding:16px;
+	border:0px;
+	border-radius:10px;
+	color:white;
+	margin-bottom:10px;
+}
+
+.footer .send_message li .check {
+  display: none;
+}
+
+.footer .send_message li input[type="submit"] {
+	background:white;
+	width:20%;
+	color:#004A6B;
+	font-weight: bold;
+	float:right;
+	min-width: 200px;
+}
+
+.footer .send_message li textarea {
+	width:100%;
+	background:#004A6B;
+	padding:16px;
+	border:0px;
+	border-radius:10px;
+	color:white;
+	height:180px;
+}
+.footer .send_message h4 {
+	color:white;
+	font-size:1.2em;
+	font-style:Italic;
+	margin-top:0px;
+	margin-bottom:0px;
+}
+::-webkit-input-placeholder {
+   color: white;
+   font-weight:bold;
+   font-style:Italic;
+   font-size:1.3em;
+}
+
+:-moz-placeholder { /* Firefox 18- */
+      color: white;
+   font-weight:bold;
+   font-style:Italic;
+   font-size:1.3em;
+}
+
+::-moz-placeholder {  /* Firefox 19+ */
+    color: white;
+   font-weight:bold;
+   font-style:Italic;
+   font-size:1.3em;
+}
+
+:-ms-input-placeholder {
+      color: white;
+   font-weight:bold;
+   font-style:Italic;
+   font-size:1.3em;
+}
+.footer #social img {
+	width:40px;
+	float:right;
+	margin-left:4px;
+	margin-bottom:8px;
+}
+.footer #social h3 {
+	text-align:right;
+}
+
+
+#whatsAppNl a {
+    background: #31a6d5;
+    padding: 10px 20px;
+    color: white;
+    text-decoration: none;
+    display: inline-block;
+}
+
+
+@media only screen and (max-width: 780px) {
+.footer .send_message {
+
+	width:100%;
+	margin-top:40px;
+}
+.footerGetInTouch, .footerSocial {
+	width:100%;
+}
+
+.footer #social h3 {
+    text-align: left;
+}
+
+.footer #social img {
+	float:left;
+}
+
+}

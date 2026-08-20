@@ -1,0 +1,13 @@
+[20-Dec-2016 20:31:31 UTC] PHP Warning:  require(mail/lpeMailNL.php): failed to open stream: No such file or directory in /home/mwwebdev/public_html/atc-comm/enrolmentForms/lpeRegister.php on line 113
+[20-Dec-2016 20:31:31 UTC] PHP Warning:  require(mail/lpeMailNL.php): failed to open stream: No such file or directory in /home/mwwebdev/public_html/atc-comm/enrolmentForms/lpeRegister.php on line 113
+[20-Dec-2016 20:31:31 UTC] PHP Fatal error:  require(): Failed opening required 'mail/lpeMailNL.php' (include_path='.:/usr/lib/php:/usr/local/lib/php') in /home/mwwebdev/public_html/atc-comm/enrolmentForms/lpeRegister.php on line 113
+[20-Dec-2016 20:32:41 UTC] PHP Fatal error:  Class 'PHPMailer' not found in /home/mwwebdev/public_html/atc-comm/enrolmentForms/lpeRegister.php on line 115
+[20-Dec-2016 20:33:58 UTC] PHP Warning:  preg_match() expects parameter 2 to be string, object given in /home/mwwebdev/public_html/atc-comm/modules/PHPMailer/class.phpmailer.php on line 2761
+[20-Dec-2016 20:33:58 UTC] PHP Warning:  preg_match() expects parameter 2 to be string, object given in /home/mwwebdev/public_html/atc-comm/modules/PHPMailer/class.phpmailer.php on line 3832
+[20-Dec-2016 20:33:58 UTC] PHP Catchable fatal error:  Object of class PHPMailer could not be converted to string in /home/mwwebdev/public_html/atc-comm/modules/PHPMailer/class.phpmailer.php on line 3262
+[20-Dec-2016 20:37:39 UTC] PHP Catchable fatal error:  Object of class PHPMailer could not be converted to string in /home/mwwebdev/public_html/atc-comm/enrolmentForms/lpeRegister.php on line 120
+[20-Dec-2016 20:38:49 UTC] PHP Catchable fatal error:  Object of class PHPMailer could not be converted to string in /home/mwwebdev/public_html/atc-comm/enrolmentForms/lpeRegister.php on line 120
+[20-Dec-2016 20:40:30 UTC] PHP Catchable fatal error:  Object of class PHPMailer could not be converted to string in /home/mwwebdev/public_html/atc-comm/enrolmentForms/lpeRegister.php on line 130
+[20-Dec-2016 20:50:19 UTC] PHP Catchable fatal error:  Object of class PHPMailer could not be converted to string in /home/mwwebdev/public_html/atc-comm/enrolmentForms/lpeRegister.php on line 130
+[06-Jan-2017 09:49:30 UTC] PHP Parse error:  syntax error, unexpected '$lpeMail' (T_VARIABLE) in /home/mwwebdev/public_html/atc-comm/enrolmentForms/lpeRegister.php on line 132
+[04-Feb-2017 18:38:23 Europe/Amsterdam] PHP Fatal error:  Class 'PHPMailer' not found in /home/mwwebdev/public_html/atc-comm/enrolmentForms/rtRegister.php on line 230

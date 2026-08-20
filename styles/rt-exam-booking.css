@@ -1,0 +1,194 @@
+input, select {
+    padding:5px;
+
+}
+label {
+    display: block;
+}
+.formWrapper {
+
+}
+.inputFieldWrap {
+    margin-bottom: 10px;
+}
+.errorLabel {
+    display: block;
+    background-color:#dc3545;
+    color:white;
+    border-radius: 5px;
+    width: fit-content;
+    padding:10px;
+}
+
+.main_container {
+    padding-top:90px;
+}
+.form-field-description {
+    font-size: 13px;
+}
+.checkout-progress-bar-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-evenly;
+
+    height: 70px;
+}
+
+.checkout-progress-bar-wrapper .step {
+    width: 130px;
+    /* background: white; */
+    border: 0px;
+    z-index: 1;
+    color: white;
+    text-align: center;
+    border-radius: 10px;
+    color: #444;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+
+.checkout-progress-bar-wrapper .step-id.active {
+    background: #006d9f;
+    border: 2px solid #5da0be;
+    color: white;
+    font-weight: bold;
+}
+
+
+.checkout-progress-bar-wrapper .bar {
+    width: 100%;
+    background: #b1b1b1;
+    position: absolute;
+    height: 3px;
+    margin-top: 14px;
+    z-index: 0;
+}
+
+.step-id {
+    text-align: center;
+    padding: 5px;
+    width: 28px;
+    border-radius: 140px;
+    height: 28px;
+    color: #444;
+    border:2px solid #d8d8d8;
+    /* height: auto; */
+    background: white;
+    margin:0 auto 10px auto;
+
+
+}
+
+.candidate {
+    background: #fdfdfd;
+    border-radius: 10px;
+    border: 1px solid #eeeeee;
+    padding: 10px 40px 0px 40px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+.bookingFormWrapper2 {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    box-sizing: border-box;
+}
+.candidate h3 {
+    margin-bottom: 0px;
+    padding-left:10px;
+
+}
+.candidate h31::before{
+
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    font-size: 50px;
+    content: "\f2bb";
+    position: absolute;
+    margin-left: -62px;
+    margin-top: 5px;
+    color: #006D9E;
+
+}
+.candidate h4 {
+    width: 100%;
+    margin-top: 0px;
+    padding-left: 10px;
+}
+
+
+.form-item-wrapper {
+    width:50%;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+#event-form {
+    max-width: 500px;
+}
+
+.step-1-info {
+    background: #fdfdfd;
+    border-radius: 10px;
+    border: 1px solid #eeeeee;
+    padding: 10px 40px 20px 40px;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.step-1-info h3 {
+    margin-top:20px;
+}
+
+
+.form-item-wrapper label {
+    display: block;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    font-size: 12px;
+
+}
+
+
+.submitButton {
+    display: inline-block;
+    margin: 20px;
+    background: #006D9E;
+    /* border: 2px; */
+    border: 2px solid #299fd6;
+    /* border-color: red; */
+    border-radius: 5px;
+    padding: 10px;
+    color: white;
+    font-size: 16px;
+
+}
+
+#back-button {
+    display: inline-block;
+    width: fit-content;
+    text-decoration: none;
+    margin: 20px;
+    background: #4d4e4f;
+    border:2px solid #9d9d9d;
+    border-radius: 5px;
+    padding: 10px;
+    color: white;
+    font-size: 16px;
+}
+input, select {
+padding: 5px;
+padding: 10px;
+border-radius: 5px;
+border: 1px solid #e0e0e0;
+margin-bottom: 20px;
+    width:100%;
+    box-sizing: border-box;
+}

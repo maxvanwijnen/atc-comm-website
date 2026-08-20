@@ -1,0 +1,150 @@
+[29-Aug-2016 19:40:06 UTC] PHP Warning:  Missing argument 1 for logIn(), called in /home/mwwebdev/public_html/atc-comm/admin/login.php on line 47 and defined in /home/mwwebdev/public_html/atc-comm/admin/login.php on line 18
+[29-Aug-2016 19:40:06 UTC] PHP Warning:  Missing argument 2 for logIn(), called in /home/mwwebdev/public_html/atc-comm/admin/login.php on line 47 and defined in /home/mwwebdev/public_html/atc-comm/admin/login.php on line 18
+[29-Aug-2016 19:53:42 UTC] PHP Warning:  Cannot modify header information - headers already sent by (output started at /home/mwwebdev/public_html/atc-comm/admin/login.php:51) in /home/mwwebdev/public_html/atc-comm/admin/login.php on line 30
+[24-Nov-2016 13:58:12 UTC] PHP Fatal error:  Call to a member function prepare() on a non-object in /home/mwwebdev/public_html/atc-comm/admin/login.php on line 29
+[24-Nov-2016 13:59:02 UTC] PHP Warning:  PDOStatement::execute() expects at most 1 parameter, 2 given in /home/mwwebdev/public_html/atc-comm/admin/login.php on line 31
+[24-Nov-2016 15:01:25 UTC] PHP Parse error:  syntax error, unexpected ';' in /home/mwwebdev/public_html/atc-comm/admin/pageEditor.php on line 6
+[24-Nov-2016 15:01:36 UTC] PHP Parse error:  syntax error, unexpected ';' in /home/mwwebdev/public_html/atc-comm/admin/pageEditor.php on line 6
+[24-Nov-2016 15:01:37 UTC] PHP Parse error:  syntax error, unexpected ';' in /home/mwwebdev/public_html/atc-comm/admin/pageEditor.php on line 6
+[24-Nov-2016 15:01:37 UTC] PHP Parse error:  syntax error, unexpected ';' in /home/mwwebdev/public_html/atc-comm/admin/pageEditor.php on line 6
+[24-Nov-2016 15:01:37 UTC] PHP Parse error:  syntax error, unexpected ';' in /home/mwwebdev/public_html/atc-comm/admin/pageEditor.php on line 6
+[24-Nov-2016 15:01:47 UTC] PHP Fatal error:  Call to a member function prepare() on a non-object in /home/mwwebdev/public_html/atc-comm/admin/pageEditor.php on line 3
+[24-Nov-2016 15:04:17 UTC] PHP Fatal error:  Call to a member function prepare() on a non-object in /home/mwwebdev/public_html/atc-comm/admin/pageEditor.php on line 4
+[24-Nov-2016 15:04:18 UTC] PHP Fatal error:  Call to a member function prepare() on a non-object in /home/mwwebdev/public_html/atc-comm/admin/pageEditor.php on line 4
+[24-Nov-2016 15:04:18 UTC] PHP Fatal error:  Call to a member function prepare() on a non-object in /home/mwwebdev/public_html/atc-comm/admin/pageEditor.php on line 4
+[24-Nov-2016 15:04:18 UTC] PHP Fatal error:  Call to a member function prepare() on a non-object in /home/mwwebdev/public_html/atc-comm/admin/pageEditor.php on line 4
+[24-Nov-2016 15:04:18 UTC] PHP Fatal error:  Call to a member function prepare() on a non-object in /home/mwwebdev/public_html/atc-comm/admin/pageEditor.php on line 4
+[24-Nov-2016 15:04:19 UTC] PHP Fatal error:  Call to a member function prepare() on a non-object in /home/mwwebdev/public_html/atc-comm/admin/pageEditor.php on line 4
+[24-Nov-2016 15:06:46 UTC] PHP Fatal error:  Call to a member function prepare() on a non-object in /home/mwwebdev/public_html/atc-comm/admin/pageEditor.php on line 4
+[24-Nov-2016 15:07:18 UTC] PHP Fatal error:  Uncaught exception 'PDOException' with message 'SQLSTATE[42000]: Syntax error or access violation: 1064 You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FROM pages WHERE url =? AND lang =?' at line 1' in /home/mwwebdev/public_html/atc-comm/admin/pageEditor.php:4
+Stack trace:
+#0 /home/mwwebdev/public_html/atc-comm/admin/pageEditor.php(4): PDO->prepare('SELECT id, FROM...')
+#1 /home/mwwebdev/public_html/atc-comm/admin/login.php(87): include('/home/mwwebdev/...')
+#2 {main}
+  thrown in /home/mwwebdev/public_html/atc-comm/admin/pageEditor.php on line 4
+[24-Nov-2016 15:11:53 UTC] PHP Fatal error:  Uncaught exception 'PDOException' with message 'SQLSTATE[42S02]: Base table or view not found: 1146 Table 'mwwebdev_atc.pages_items' doesn't exist' in /home/mwwebdev/public_html/atc-comm/admin/pageEditor.php:10
+Stack trace:
+#0 /home/mwwebdev/public_html/atc-comm/admin/pageEditor.php(10): PDO->prepare('SELECT id,title...')
+#1 /home/mwwebdev/public_html/atc-comm/admin/login.php(87): include('/home/mwwebdev/...')
+#2 {main}
+  thrown in /home/mwwebdev/public_html/atc-comm/admin/pageEditor.php on line 10
+[05-Dec-2016 21:43:08 UTC] PHP Fatal error:  Uncaught exception 'PDOException' with message 'SQLSTATE[HY093]: Invalid parameter number' in /home/mwwebdev/public_html/atc-comm/admin/pageEditor.php:18
+Stack trace:
+#0 /home/mwwebdev/public_html/atc-comm/admin/pageEditor.php(18): PDOStatement->execute(Array)
+#1 /home/mwwebdev/public_html/atc-comm/admin/login.php(86): include('/home/mwwebdev/...')
+#2 {main}
+  thrown in /home/mwwebdev/public_html/atc-comm/admin/pageEditor.php on line 18
+[07-Dec-2016 21:28:49 UTC] PHP Fatal error:  Uncaught exception 'PDOException' with message 'SQLSTATE[42S22]: Column not found: 1054 Unknown column 'question' in 'field list'' in /home/mwwebdev/public_html/atc-comm/admin/faqEditor.php:6
+Stack trace:
+#0 /home/mwwebdev/public_html/atc-comm/admin/faqEditor.php(6): PDO->prepare('SELECT id,quest...')
+#1 /home/mwwebdev/public_html/atc-comm/admin/login.php(89): include('/home/mwwebdev/...')
+#2 {main}
+  thrown in /home/mwwebdev/public_html/atc-comm/admin/faqEditor.php on line 6
+[07-Dec-2016 21:28:51 UTC] PHP Fatal error:  Uncaught exception 'PDOException' with message 'SQLSTATE[42S22]: Column not found: 1054 Unknown column 'question' in 'field list'' in /home/mwwebdev/public_html/atc-comm/admin/faqEditor.php:6
+Stack trace:
+#0 /home/mwwebdev/public_html/atc-comm/admin/faqEditor.php(6): PDO->prepare('SELECT id,quest...')
+#1 /home/mwwebdev/public_html/atc-comm/admin/login.php(89): include('/home/mwwebdev/...')
+#2 {main}
+  thrown in /home/mwwebdev/public_html/atc-comm/admin/faqEditor.php on line 6
+[07-Dec-2016 21:29:19 UTC] PHP Fatal error:  Uncaught exception 'PDOException' with message 'SQLSTATE[42S22]: Column not found: 1054 Unknown column 'lang' in 'where clause'' in /home/mwwebdev/public_html/atc-comm/admin/faqEditor.php:6
+Stack trace:
+#0 /home/mwwebdev/public_html/atc-comm/admin/faqEditor.php(6): PDO->prepare('SELECT id,quest...')
+#1 /home/mwwebdev/public_html/atc-comm/admin/login.php(89): include('/home/mwwebdev/...')
+#2 {main}
+  thrown in /home/mwwebdev/public_html/atc-comm/admin/faqEditor.php on line 6
+[07-Dec-2016 21:29:20 UTC] PHP Fatal error:  Uncaught exception 'PDOException' with message 'SQLSTATE[42S22]: Column not found: 1054 Unknown column 'lang' in 'where clause'' in /home/mwwebdev/public_html/atc-comm/admin/faqEditor.php:6
+Stack trace:
+#0 /home/mwwebdev/public_html/atc-comm/admin/faqEditor.php(6): PDO->prepare('SELECT id,quest...')
+#1 /home/mwwebdev/public_html/atc-comm/admin/login.php(89): include('/home/mwwebdev/...')
+#2 {main}
+  thrown in /home/mwwebdev/public_html/atc-comm/admin/faqEditor.php on line 6
+[07-Dec-2016 21:29:21 UTC] PHP Fatal error:  Uncaught exception 'PDOException' with message 'SQLSTATE[42S22]: Column not found: 1054 Unknown column 'lang' in 'where clause'' in /home/mwwebdev/public_html/atc-comm/admin/faqEditor.php:6
+Stack trace:
+#0 /home/mwwebdev/public_html/atc-comm/admin/faqEditor.php(6): PDO->prepare('SELECT id,quest...')
+#1 /home/mwwebdev/public_html/atc-comm/admin/login.php(89): include('/home/mwwebdev/...')
+#2 {main}
+  thrown in /home/mwwebdev/public_html/atc-comm/admin/faqEditor.php on line 6
+[07-Dec-2016 21:29:22 UTC] PHP Fatal error:  Uncaught exception 'PDOException' with message 'SQLSTATE[42S22]: Column not found: 1054 Unknown column 'lang' in 'where clause'' in /home/mwwebdev/public_html/atc-comm/admin/faqEditor.php:6
+Stack trace:
+#0 /home/mwwebdev/public_html/atc-comm/admin/faqEditor.php(6): PDO->prepare('SELECT id,quest...')
+#1 /home/mwwebdev/public_html/atc-comm/admin/login.php(89): include('/home/mwwebdev/...')
+#2 {main}
+  thrown in /home/mwwebdev/public_html/atc-comm/admin/faqEditor.php on line 6
+[07-Dec-2016 21:29:22 UTC] PHP Fatal error:  Uncaught exception 'PDOException' with message 'SQLSTATE[42S22]: Column not found: 1054 Unknown column 'lang' in 'where clause'' in /home/mwwebdev/public_html/atc-comm/admin/faqEditor.php:6
+Stack trace:
+#0 /home/mwwebdev/public_html/atc-comm/admin/faqEditor.php(6): PDO->prepare('SELECT id,quest...')
+#1 /home/mwwebdev/public_html/atc-comm/admin/login.php(89): include('/home/mwwebdev/...')
+#2 {main}
+  thrown in /home/mwwebdev/public_html/atc-comm/admin/faqEditor.php on line 6
+[07-Dec-2016 21:31:56 UTC] PHP Parse error:  syntax error, unexpected 'else' (T_ELSE) in /home/mwwebdev/public_html/atc-comm/admin/faqEditor.php on line 48
+[08-Dec-2016 21:33:34 UTC] PHP Warning:  include(subscriptionsLPE.php): failed to open stream: No such file or directory in /home/mwwebdev/public_html/atc-comm/admin/login.php on line 99
+[08-Dec-2016 21:33:34 UTC] PHP Warning:  include(subscriptionsLPE.php): failed to open stream: No such file or directory in /home/mwwebdev/public_html/atc-comm/admin/login.php on line 99
+[08-Dec-2016 21:33:34 UTC] PHP Warning:  include(): Failed opening 'subscriptionsLPE.php' for inclusion (include_path='.:/usr/lib/php:/usr/local/lib/php') in /home/mwwebdev/public_html/atc-comm/admin/login.php on line 99
+[09-Dec-2016 11:59:45 UTC] PHP Fatal error:  Uncaught exception 'PDOException' with message 'SQLSTATE[42S22]: Column not found: 1054 Unknown column 'type' in 'field list'' in /home/mwwebdev/public_html/atc-comm/admin/subscriptionsRT.php:32
+Stack trace:
+#0 /home/mwwebdev/public_html/atc-comm/admin/subscriptionsRT.php(32): PDO->prepare('SELECT id,first...')
+#1 /home/mwwebdev/public_html/atc-comm/admin/login.php(96): include('/home/mwwebdev/...')
+#2 {main}
+  thrown in /home/mwwebdev/public_html/atc-comm/admin/subscriptionsRT.php on line 32
+[09-Dec-2016 16:23:25 UTC] PHP Fatal error:  Uncaught exception 'PDOException' with message 'SQLSTATE[42S02]: Base table or view not found: 1146 Table 'mwwebdev_atc.rt_customer' doesn't exist' in /home/mwwebdev/public_html/atc-comm/admin/subscriptionsRT.php:16
+Stack trace:
+#0 /home/mwwebdev/public_html/atc-comm/admin/subscriptionsRT.php(16): PDO->prepare('UPDATE rt_custo...')
+#1 /home/mwwebdev/public_html/atc-comm/admin/login.php(96): include('/home/mwwebdev/...')
+#2 {main}
+  thrown in /home/mwwebdev/public_html/atc-comm/admin/subscriptionsRT.php on line 16
+[10-Dec-2016 16:46:11 UTC] PHP Parse error:  syntax error, unexpected ''</td>' (T_CONSTANT_ENCAPSED_STRING), expecting ',' or ';' in /home/mwwebdev/public_html/atc-comm/admin/subscriptionsRT.php on line 108
+[26-Dec-2016 15:30:52 Europe/Amsterdam] PHP Fatal error:  Call to undefined function sendMail() in /home/mwwebdev/public_html/atc-comm/admin/subscriptionsLPE.php on line 58
+[26-Dec-2016 15:31:29 Europe/Amsterdam] PHP Warning:  Illegal string offset 'nl' in /home/mwwebdev/public_html/atc-comm/admin/mail/sendCode.php on line 3
+[26-Dec-2016 15:31:29 Europe/Amsterdam] PHP Warning:  Illegal string offset 'preText' in /home/mwwebdev/public_html/atc-comm/admin/mail/sendCode.php on line 3
+[26-Dec-2016 15:31:29 Europe/Amsterdam] PHP Warning:  Illegal string offset 'nl' in /home/mwwebdev/public_html/atc-comm/admin/subscriptionsLPE.php on line 11
+[26-Dec-2016 15:31:29 Europe/Amsterdam] PHP Fatal error:  Cannot use string offset as an array in /home/mwwebdev/public_html/atc-comm/admin/subscriptionsLPE.php on line 11
+[26-Dec-2016 15:46:18 Europe/Amsterdam] PHP Warning:  Illegal string offset 'nl' in /home/mwwebdev/public_html/atc-comm/admin/subscriptionsLPE.php on line 9
+[26-Dec-2016 15:46:18 Europe/Amsterdam] PHP Fatal error:  Cannot use string offset as an array in /home/mwwebdev/public_html/atc-comm/admin/subscriptionsLPE.php on line 9
+[26-Dec-2016 15:48:49 Europe/Amsterdam] PHP Warning:  Illegal string offset 'nl' in /home/mwwebdev/public_html/atc-comm/admin/subscriptionsLPE.php on line 10
+[26-Dec-2016 15:48:49 Europe/Amsterdam] PHP Fatal error:  Cannot use string offset as an array in /home/mwwebdev/public_html/atc-comm/admin/subscriptionsLPE.php on line 10
+[26-Dec-2016 15:48:51 Europe/Amsterdam] PHP Warning:  Illegal string offset 'nl' in /home/mwwebdev/public_html/atc-comm/admin/subscriptionsLPE.php on line 10
+[26-Dec-2016 15:48:51 Europe/Amsterdam] PHP Fatal error:  Cannot use string offset as an array in /home/mwwebdev/public_html/atc-comm/admin/subscriptionsLPE.php on line 10
+[26-Dec-2016 15:48:51 Europe/Amsterdam] PHP Warning:  Illegal string offset 'nl' in /home/mwwebdev/public_html/atc-comm/admin/subscriptionsLPE.php on line 10
+[26-Dec-2016 15:48:51 Europe/Amsterdam] PHP Fatal error:  Cannot use string offset as an array in /home/mwwebdev/public_html/atc-comm/admin/subscriptionsLPE.php on line 10
+[26-Dec-2016 15:48:51 Europe/Amsterdam] PHP Warning:  Illegal string offset 'nl' in /home/mwwebdev/public_html/atc-comm/admin/subscriptionsLPE.php on line 10
+[26-Dec-2016 15:48:51 Europe/Amsterdam] PHP Fatal error:  Cannot use string offset as an array in /home/mwwebdev/public_html/atc-comm/admin/subscriptionsLPE.php on line 10
+[26-Dec-2016 15:48:51 Europe/Amsterdam] PHP Warning:  Illegal string offset 'nl' in /home/mwwebdev/public_html/atc-comm/admin/subscriptionsLPE.php on line 10
+[26-Dec-2016 15:48:51 Europe/Amsterdam] PHP Fatal error:  Cannot use string offset as an array in /home/mwwebdev/public_html/atc-comm/admin/subscriptionsLPE.php on line 10
+[26-Dec-2016 15:48:52 Europe/Amsterdam] PHP Warning:  Illegal string offset 'nl' in /home/mwwebdev/public_html/atc-comm/admin/subscriptionsLPE.php on line 10
+[26-Dec-2016 15:48:52 Europe/Amsterdam] PHP Fatal error:  Cannot use string offset as an array in /home/mwwebdev/public_html/atc-comm/admin/subscriptionsLPE.php on line 10
+[26-Dec-2016 15:48:52 Europe/Amsterdam] PHP Warning:  Illegal string offset 'nl' in /home/mwwebdev/public_html/atc-comm/admin/subscriptionsLPE.php on line 10
+[26-Dec-2016 15:48:52 Europe/Amsterdam] PHP Fatal error:  Cannot use string offset as an array in /home/mwwebdev/public_html/atc-comm/admin/subscriptionsLPE.php on line 10
+[26-Dec-2016 15:51:05 Europe/Amsterdam] PHP Parse error:  syntax error, unexpected ''' (T_CONSTANT_ENCAPSED_STRING) in /home/mwwebdev/public_html/atc-comm/admin/mail/sendCode.php on line 27
+[26-Dec-2016 15:51:51 Europe/Amsterdam] PHP Parse error:  syntax error, unexpected ''' (T_CONSTANT_ENCAPSED_STRING) in /home/mwwebdev/public_html/atc-comm/admin/mail/sendCode.php on line 27
+[26-Dec-2016 15:51:58 Europe/Amsterdam] PHP Parse error:  syntax error, unexpected ''' (T_CONSTANT_ENCAPSED_STRING) in /home/mwwebdev/public_html/atc-comm/admin/mail/sendCode.php on line 27
+[26-Dec-2016 15:52:26 Europe/Amsterdam] PHP Parse error:  syntax error, unexpected ''' (T_CONSTANT_ENCAPSED_STRING) in /home/mwwebdev/public_html/atc-comm/admin/mail/sendCode.php on line 27
+[26-Dec-2016 15:52:32 Europe/Amsterdam] PHP Parse error:  syntax error, unexpected ''' (T_CONSTANT_ENCAPSED_STRING) in /home/mwwebdev/public_html/atc-comm/admin/mail/sendCode.php on line 27
+[26-Dec-2016 15:53:23 Europe/Amsterdam] PHP Fatal error:  Class 'PHPMailer' not found in /home/mwwebdev/public_html/atc-comm/admin/subscriptionsLPE.php on line 14
+[26-Dec-2016 15:53:24 Europe/Amsterdam] PHP Fatal error:  Class 'PHPMailer' not found in /home/mwwebdev/public_html/atc-comm/admin/subscriptionsLPE.php on line 14
+[26-Dec-2016 15:53:25 Europe/Amsterdam] PHP Fatal error:  Class 'PHPMailer' not found in /home/mwwebdev/public_html/atc-comm/admin/subscriptionsLPE.php on line 14
+[26-Dec-2016 15:53:25 Europe/Amsterdam] PHP Fatal error:  Class 'PHPMailer' not found in /home/mwwebdev/public_html/atc-comm/admin/subscriptionsLPE.php on line 14
+[06-Jan-2017 09:53:45 UTC] PHP Warning:  include(emails.php): failed to open stream: No such file or directory in /home/mwwebdev/public_html/atc-comm/admin/login.php on line 130
+[06-Jan-2017 09:53:45 UTC] PHP Warning:  include(emails.php): failed to open stream: No such file or directory in /home/mwwebdev/public_html/atc-comm/admin/login.php on line 130
+[06-Jan-2017 09:53:45 UTC] PHP Warning:  include(): Failed opening 'emails.php' for inclusion (include_path='.:/usr/lib/php:/usr/local/lib/php') in /home/mwwebdev/public_html/atc-comm/admin/login.php on line 130
+[06-Jan-2017 09:58:13 UTC] PHP Fatal error:  Uncaught exception 'PDOException' with message 'SQLSTATE[42S02]: Base table or view not found: 1146 Table 'mwwebdev_atc.emails' doesn't exist' in /home/mwwebdev/public_html/atc-comm/admin/emailEditor.php:28
+Stack trace:
+#0 /home/mwwebdev/public_html/atc-comm/admin/emailEditor.php(28): PDO->prepare('SELECT id,type ...')
+#1 /home/mwwebdev/public_html/atc-comm/admin/login.php(130): include('/home/mwwebdev/...')
+#2 {main}
+  thrown in /home/mwwebdev/public_html/atc-comm/admin/emailEditor.php on line 28
+[04-Feb-2017 17:23:45 Europe/Amsterdam] PHP Fatal error:  Call to a member function prepare() on a non-object in /home/mwwebdev/public_html/atc-comm/admin/subscriptionsLPE.php on line 12
+[04-Feb-2017 17:24:28 Europe/Amsterdam] PHP Fatal error:  Call to a member function prepare() on a non-object in /home/mwwebdev/public_html/atc-comm/admin/subscriptionsLPE.php on line 13
+[04-Feb-2017 17:24:34 Europe/Amsterdam] PHP Fatal error:  Call to a member function prepare() on a non-object in /home/mwwebdev/public_html/atc-comm/admin/subscriptionsLPE.php on line 13
+[04-Feb-2017 17:25:32 Europe/Amsterdam] PHP Fatal error:  Call to a member function prepare() on a non-object in /home/mwwebdev/public_html/atc-comm/admin/subscriptionsLPE.php on line 14
+[04-Feb-2017 16:26:02 UTC] PHP Warning:  require(../conf/db_pdo_conneact.php): failed to open stream: No such file or directory in /home/mwwebdev/public_html/atc-comm/admin/subscriptionsLPE.php on line 3
+[04-Feb-2017 16:26:02 UTC] PHP Warning:  require(../conf/db_pdo_conneact.php): failed to open stream: No such file or directory in /home/mwwebdev/public_html/atc-comm/admin/subscriptionsLPE.php on line 3
+[04-Feb-2017 16:26:02 UTC] PHP Fatal error:  require(): Failed opening required '../conf/db_pdo_conneact.php' (include_path='.:/usr/lib/php:/usr/local/lib/php') in /home/mwwebdev/public_html/atc-comm/admin/subscriptionsLPE.php on line 3
+[04-Feb-2017 17:26:27 Europe/Amsterdam] PHP Fatal error:  Call to a member function prepare() on a non-object in /home/mwwebdev/public_html/atc-comm/admin/subscriptionsLPE.php on line 14
+[04-Feb-2017 17:19:56 UTC] PHP Fatal error:  Uncaught exception 'PDOException' with message 'SQLSTATE[42000]: Syntax error or access violation: 1064 You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'WHERE id = ?' at line 4' in /home/mwwebdev/public_html/atc-comm/admin/emailEditor.php:19
+Stack trace:
+#0 /home/mwwebdev/public_html/atc-comm/admin/emailEditor.php(19): PDO->prepare('UPDATE mails SE...')
+#1 /home/mwwebdev/public_html/atc-comm/admin/login.php(131): include('/home/mwwebdev/...')
+#2 {main}
+  thrown in /home/mwwebdev/public_html/atc-comm/admin/emailEditor.php on line 19
+[04-Feb-2017 18:33:07 UTC] PHP Fatal error:  Call to undefined method PDOStatement::lastInsertId() in /home/mwwebdev/public_html/atc-comm/admin/faqEditor.php on line 36
+[04-Feb-2017 18:34:07 UTC] PHP Fatal error:  Call to undefined method PDOStatement::lastInsertId() in /home/mwwebdev/public_html/atc-comm/admin/faqEditor.php on line 36

@@ -1,0 +1,86 @@
+<div class="row course-title">
+		<div class="col-1">&nbsp;</div>
+		<div class="col-10">
+			<ul>
+				<li><h3>VFR RT COURSE</h3></li><li><h3>IFR RT COURSE</h3></li><li><h3>RT REFRESHER COURSE</h3></li>
+			</ul>
+		</div>
+		<div class="col-1">&nbsp;</div>
+		
+</div>
+<div class="row rt-details">
+	<div class="col-1">&nbsp;</div>
+	<div class="col-10">
+		<div class="row">
+		<div class="col-4 info-list">
+	<ul>
+		<li class="info-icon"><img src="icons/clock.png" alt=""></li>
+		<li class="info-title">Duration</li>
+		<li>15 hours</li>
+		<li class="info-icon"><img src="icons/calendar.png" alt=""></li>
+		<li class="info-title">Frequency</li>
+		<li>6 blocks of 2,5 hours</li>
+		<li class="info-icon"><img src="icons/location_pin.png" alt=""></li>
+		<li class="info-title">Location</li>
+		<li>Any worldwide location<br>Distance learning</li>
+		<li class="info-icon"><img src="icons/study.png" alt=""></li>
+		<li class="info-title">Self study hours</li>
+		<li>2 hours/lessons<li>
+		<li class="info-icon"><img src="icons/content.png" alt=""></li>
+		<li class="info-title">Content</li>
+		<li>Inbound, Outbound, CTR crossing, etc</li>
+		<li class="info-icon"><img src="icons/costs.png" alt=""></li>
+		<li class="info-title">Costs</li>
+		<li>440,- book excluded</li>
+	</ul>
+	</div>
+	<div class="col-4 info-list">
+	<ul>
+		<li class="info-icon"><img src="icons/clock.png" alt=""></li>
+		<li class="info-title">Duration</li>
+		<li>10 hours</li>
+		<li class="info-icon"><img src="icons/calendar.png" alt=""></li>
+		<li class="info-title">Frequency</li>
+		<li>4 blocks of 2,5 hours</li>
+		<li class="info-icon"><img src="icons/location_pin.png" alt=""></li>
+		<li class="info-title">Location</li>
+		<li>Any worldwide location<br>Distance learning</li>
+		<li class="info-icon"><img src="icons/study.png" alt=""></li>
+		<li class="info-title">Self study hours</li>
+		<li>2 hours/lessons<li>
+		<li class="info-icon"><img src="icons/content.png" alt=""></li>
+		<li class="info-title">Content</li>
+		<li>Outbound, En-route, Inbound Holding (RVR/ general delay, TCAS, RNAV etc), </li>
+		<li class="info-icon"><img src="icons/costs.png" alt=""></li>
+		<li class="info-title">Costs</li>
+		<li>367,- book excluded</li>
+	</ul>
+	</div>
+	<div class="col-4 info-list">
+	<ul>
+		<li class="info-icon"><img src="icons/clock.png" alt=""></li>
+		<li class="info-title">Duration</li>
+		<li>10 hours</li>
+		<li class="info-icon"><img src="icons/calendar.png" alt=""></li>
+		<li class="info-title">Frequency</li>
+		<li>4 blocks of 2,5 hours</li>
+		<li class="info-icon"><img src="icons/location_pin.png" alt=""></li>
+		<li class="info-title">Location</li>
+		<li>Any worldwide location<br>Distance learning</li>
+		<li class="info-icon"><img src="icons/study.png" alt=""></li>
+		<li class="info-title">Self study hours</li>
+		<li>2 hours/lessons<li>
+		<li class="info-icon"><img src="icons/content.png" alt=""></li>
+		<li class="info-title">Content</li>
+		<li>VFR or IFR refresher</li>
+		<li class="info-icon"><img src="icons/costs.png" alt=""></li>
+		<li class="info-title">Costs</li>
+		<li>294,- excl lessonbooklet</li>
+	</ul>
+	
+	</div>
+		</div>
+	
+	</div>
+	<div class="col-1">&nbsp;</div>
+</div>
