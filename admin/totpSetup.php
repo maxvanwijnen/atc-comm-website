@@ -79,6 +79,8 @@ $otpauthUri = $setupSecret ? totpUri($setupSecret, $user['username']) : '';
 		<div class="loginMessage" style="color: <?= $msgType === 'ok' ? 'green' : 'red' ?>;"><?= htmlspecialchars($msg) ?></div>
 	<?php endif; ?>
 
+	<p><a class="totpBackButton" href="<?= isset($base_url) ? $base_url : '' ?>/website/admin/login.php?page=loginLog">Login logboek bekijken &rarr;</a></p>
+
 	<?php if (!empty($user['totp_secret'])): ?>
 		<p>Tweestapsverificatie is <strong>ingeschakeld</strong> voor jouw account.</p>
 		<p>Bij elke login wordt eerst je wachtwoord en daarna een code uit je authenticator app gevraagd.</p>

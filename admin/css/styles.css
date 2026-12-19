@@ -216,6 +216,46 @@ body {
 .totpBackButton:hover {
 	text-decoration: underline;
 }
+
+.loginLogTable {
+	width: 100%;
+	border-collapse: collapse;
+	margin-top: 15px;
+	font-size: 0.85em;
+}
+
+.loginLogTable th,
+.loginLogTable td {
+	padding: 8px 10px;
+	border-bottom: 1px solid #eee;
+	text-align: left;
+}
+
+.loginLogTable th {
+	background: #f7f7f7;
+	color: #555;
+	font-weight: bold;
+}
+
+.loginLogTable td.ok {
+	color: #1a7f37;
+	font-weight: bold;
+}
+
+.loginLogTable td.fail {
+	color: #c0392b;
+	font-weight: bold;
+}
+
+.loginLogTable td.locked {
+	color: #d68910;
+	font-weight: bold;
+}
+
+.loginLogTable td.userAgent {
+	color: #999;
+	font-size: 0.9em;
+}
 ul.mainMenu {
 	padding:0px;
 	width:600px;

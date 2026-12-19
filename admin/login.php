@@ -126,6 +126,21 @@ function loginClearFails($ip) {
 	}
 }
 
+function loginLogAttempt($username, $result) {
+	global $db;
+	try {
+		$db->prepare('INSERT INTO login_admin_log (username, ip, result, user_agent, created_at) VALUES (?, ?, ?, ?, NOW())')
+			->execute(array(
+				($username !== '' && $username !== null) ? substr($username, 0, 190) : null,
+				substr($_SERVER['REMOTE_ADDR'] ?? 'unknown', 0, 45),
+				substr($result, 0, 30),
+				substr($_SERVER['HTTP_USER_AGENT'] ?? '', 0, 255)
+			));
+	} catch (Exception $e) {
+		// Logging mag de login nooit breken
+	}
+}
+
 function completeLogin($user){
 	global $base_url;
 	loginClearFails($_SERVER['REMOTE_ADDR'] ?? 'unknown');
@@ -138,6 +153,7 @@ function completeLogin($user){
 	if (isset($user['id'])) {
 		$_SESSION['user_id'] = $user['id'];
 	}
+	loginLogAttempt($user['username'] ?? '', 'success');
 	header('Location:'.$base_url.'/website/admin/login.php');
 }
 
@@ -166,6 +182,7 @@ function verifyTwoFactor() {
 	global $db;
 	$ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
 	if (loginIsLocked($ip)) {
+		loginLogAttempt($_SESSION['pending2fa_user'] ?? '', 'locked');
 		return 'Te veel mislukte pogingen. Probeer het later opnieuw.';
 	}
 
@@ -179,6 +196,7 @@ function verifyTwoFactor() {
 	}
 
 	loginRecordFail($ip);
+	loginLogAttempt($_SESSION['pending2fa_user'] ?? '', 'totp_fail');
 	return 'Ongeldige authenticator code';
 }
 
@@ -187,6 +205,7 @@ function logIn($username,$password){
 
 	$ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
 	if (loginIsLocked($ip)) {
+		loginLogAttempt($username, 'locked');
 		$msg = 'Te veel mislukte pogingen. Probeer het later opnieuw.';
 		return '<div class="loginMessage">'.$msg.'</div>';
 	}
@@ -197,6 +216,7 @@ function logIn($username,$password){
 
 	if (!$user || !verifyUserPassword($user, $password, $db)) {
 		loginRecordFail($ip);
+		loginLogAttempt($username, 'password_fail');
 		$msg = 'Gebruikersnaam / wachtwoord ongeldig';
 		return '<div class="loginMessage">'.$msg.'</div>';
 	}
@@ -331,6 +351,9 @@ if(isset($_SESSION['sessionId'])){
 	}
 	else if ($_GET['page'] == 'totpSetup') {
 		include('totpSetup.php');
+	}
+	else if ($_GET['page'] == 'loginLog') {
+		include('loginLog.php');
 	}
 	
 	echo '</div>';
