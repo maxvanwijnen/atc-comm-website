@@ -47,7 +47,7 @@ if (curl_errno($ch)) {
     echo 'Error:' . curl_error($ch);
 }
 else{
-	header("location: https://www.atc-comm.com/website/admin/login.php?page=moneybirdtest");
+	header("location: http://192.168.178.56/website/admin/login.php?page=moneybirdtest");
 
 }
 curl_close($ch);

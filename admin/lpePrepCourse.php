@@ -1,8 +1,22 @@
 <?php
 
-$thisPage = 'https://www.atc-comm.com/website/admin/login.php?page=prepCourseLPE';
+$thisPage = 'http://192.168.178.56/website/admin/login.php?page=prepCourseLPE';
+$action = $_GET['action'] ?? '';
+$actionMessage = '';
 
-if($_GET['action'] == 'save'){
+if(empty($actionMessage) && !empty($_GET['status'])) {
+    if($_GET['status'] == 'created') {
+        $actionMessage = '<div class="actionMessage goodMessage prep-course-flash-message" data-auto-dismiss="true">Voorbereidingscursus opgeslagen</div>';
+    }
+    else if($_GET['status'] == 'updated') {
+        $actionMessage = '<div class="actionMessage goodMessage prep-course-flash-message" data-auto-dismiss="true">Cursusgegevens opgeslagen</div>';
+    }
+    else if($_GET['status'] == 'participant-removed') {
+        $actionMessage = '<div class="actionMessage goodMessage prep-course-flash-message" data-auto-dismiss="true">Deelnemer losgekoppeld van de cursus</div>';
+    }
+}
+
+if($action == 'save'){
     
     $selectedDate = $_POST['selectedDate'];
     $selectedTime = $_POST['selectedTime'];
@@ -26,20 +40,19 @@ if($_GET['action'] == 'save'){
 				
 	$stmt = $db->prepare($sql);
 	$stmt->execute(array($timestamp, 'LPEPREP',$selectedTime));
-	$affected_rows = $stmt->rowCount();
+	$courseId = $db->lastInsertId();
 
-	if($affected_rows == 1){
-		echo '<span class="actionMessage goodMessage">Pagina opgeslagen</span>';
-	}
+    header('Location: '.$thisPage.'&course='.$courseId.'&status=created');
+    exit;
 }
-if($_GET['action'] == 'update'){
+if($action == 'update'){
 
     $selectedDate = $_POST['selectedDate'];
     $selectedTime = $_POST['selectedTime'];
     $id = $_POST['courseId'];
 
     
-    if($_POST['save'] == 'Opslaan')
+    if(!empty($_POST['save']))
     {
         $amsterdamse_tijd = $selectedDate . ' ' . $selectedTime;
 
@@ -55,41 +68,64 @@ if($_GET['action'] == 'update'){
         //$sql = "INSERT INTO lpe_prep_courses SET date = ?";
         $sql = "UPDATE course_data SET start_date = ?, course_type  = ?, time = ? WHERE id = ?";
                     
-        echo $timestamp.' '.$selectedTime.' '.$id;
         $stmt = $db->prepare($sql);
         $stmt->execute(array($timestamp, 'LPEPREP',$selectedTime,$id));
-        $affected_rows = $stmt->rowCount();
-
-        if($affected_rows == 1){
-            echo '<span class="actionMessage goodMessage">Succesvol opgeslagen</span>';
-        }
     }
-    header("Refresh:0; url=https://www.atc-comm.com/website/admin/login.php?page=prepCourseLPE");
+    header('Location: '.$thisPage.'&course='.$id.'&status=updated');
+    exit;
 }
-if($_GET['action'] == 'removeparticipant'){
+if($action == 'removeparticipant'){
     $id = $_GET['id'];
     $courseId = $_GET['courseId'];
 
-    $sql = "DELETE FROM lpe_customer_course_data WHERE lpe_customer_id = ?";
+    $sql = "DELETE FROM lpe_customer_course_data WHERE lpe_customer_id = ? AND course_data_id = ?";
     $stmt = $db->prepare($sql);
-    $stmt->execute(array($id));
-    $affected_rows = $stmt->rowCount();
+    $stmt->execute(array($id, $courseId));
 
-    if($affected_rows == 1){
-        echo '<span class="actionMessage goodMessage">Deelnemers relatie verwijderd</span>';
-        header("Refresh:0; url=https://www.atc-comm.com/website/admin/login.php?page=prepCourseLPE&course='.$courseId.'");
-    } 
+    header('Location: '.$thisPage.'&course='.$courseId.'&status=participant-removed');
+    exit;
 }
-if($_GET['action'] == 'removeCourse')
+if($action == 'removeCourse')
 {
-    $id = $_POST['courseId'];
-    $sql = "DELETE FROM course_data WHERE id = ?";
-    $stmt = $db->prepare($sql);
-    $stmt->execute(array($id));
-    $affected_rows = $stmt->rowCount();
+    $id = $_POST['courseId'] ?? '';
 
-    if($affected_rows == 1){
-        echo '<span class="actionMessage goodMessage">Voorbereidingscursus verwijderd</span>';
+    $participantCountQuery = $db->prepare('SELECT COUNT(*) FROM lpe_customer_course_data WHERE course_data_id = ?');
+    $participantCountQuery->execute(array($id));
+    $participantCount = (int)$participantCountQuery->fetchColumn();
+
+    try {
+        $db->beginTransaction();
+
+        $unlinkQuery = $db->prepare('DELETE FROM lpe_customer_course_data WHERE course_data_id = ?');
+        $unlinkQuery->execute(array($id));
+
+        $sql = "DELETE FROM course_data WHERE id = ? AND course_type = ?";
+        $stmt = $db->prepare($sql);
+        $stmt->execute(array($id, 'LPEPREP'));
+        $affected_rows = $stmt->rowCount();
+
+        if($affected_rows == 1){
+            $db->commit();
+            if($participantCount > 0){
+                $actionMessage = '<div class="actionMessage goodMessage prep-course-flash-message" data-auto-dismiss="true">Voorbereidingscursus verwijderd. '.$participantCount.' deelnemer(s) zijn losgekoppeld van deze cursus en blijven in de database staan.</div>';
+            }
+            else {
+                $actionMessage = '<div class="actionMessage goodMessage prep-course-flash-message" data-auto-dismiss="true">Voorbereidingscursus verwijderd</div>';
+            }
+            unset($_GET['course']);
+        }
+        else {
+            $db->rollBack();
+            $actionMessage = '<div class="actionMessage errorMessage">De voorbereidingscursus kon niet worden verwijderd.</div>';
+            $_GET['course'] = $id;
+        }
+    }
+    catch(Exception $e) {
+        if($db->inTransaction()) {
+            $db->rollBack();
+        }
+        $actionMessage = '<div class="actionMessage errorMessage">De voorbereidingscursus kon niet worden verwijderd.</div>';
+        $_GET['course'] = $id;
     }
 
 }
@@ -116,7 +152,7 @@ function dutchTime($unixTimestamp,$dateFormat = 'Y-m-d') {
 
 $rightSide = null;
 
-if($_GET['course'] == 'new') {
+if(($_GET['course'] ?? '') == 'new') {
     $rightSide = 'new';
     echo 'create something new';
 }
@@ -139,7 +175,7 @@ else if(!empty($_GET['course'])){
     $lpeQuery-> execute(array($selectedCourse['id']));
     $participants = $lpeQuery-> fetchAll(PDO::FETCH_ASSOC);
 
-    $participantInfo = null;
+    $participantInfo = array();
     foreach($participants as $entry => $participant){
         //GET participant data
         $partQuery = $db -> prepare('SELECT * FROM lpe_customers WHERE id=?');
@@ -170,6 +206,7 @@ else if(!empty($_GET['course'])){
     <h1>LPE Prep Course</h1>
 
     <div class="row>"><a class="blueButton" href="<?= $base_url ?>/website/admin/login.php">Terug</a></div>
+    <?=$actionMessage?>
 
     <?php
     /**GET LPE FROM DB**/
@@ -230,7 +267,7 @@ else if(!empty($_GET['course'])){
                     //print_r($participantInfo);
 
                     foreach($participantInfo as $entry => $participant){
-                        $link = 'https://www.atc-comm.com/website/admin/login.php?page=subscriptionsLPE&customer='.$participant[0]['id'];
+                        $link = 'http://192.168.178.56/website/admin/login.php?page=subscriptionsLPE&customer='.$participant[0]['id'];
                         if(!empty($participant[0]['firstName'])){
                             $participants_html .= '<li style="padding:8px;border:1px solid #dcdcdc;border-radius:5px;list-style:none;margin-bottom:5px;">'.$participant[0]['firstName'].' '.$participant[0]['lastName'].' <a href="'.$link.'" style="text-decoration:underline;">Bekijken</a></li>';
                         }
@@ -248,24 +285,41 @@ else if(!empty($_GET['course'])){
                     $datePickerMin = ($selectedCourse['start_date'] < time()) ? dutchTime($selectedCourse['start_date'])['date'] : dutchTime(time())['date'];
                     $nextYear = time()+35569260;
                     $datePickerMax = dutchTime($nextYear)['date'];
-                    
+                    $participantCount = count($participantInfo);
+                    $deleteCourseNotice = '';
+                    $deleteCourseModalMessage = '<p>Weet je zeker dat je deze voorbereidingscursus wilt verwijderen?</p>';
+
+                    if($participantCount > 0){
+                        $deleteCourseNotice = '<div class="prep-course-delete-notice">Let op: bij verwijderen worden '.$participantCount.' deelnemer(s) losgekoppeld van deze cursus. De deelnemers zelf blijven in de database staan.</div>';
+                        $deleteCourseModalMessage .= '<p class="prep-course-delete-modal-warning">De '.$participantCount.' deelnemer(s) worden losgekoppeld van deze cursus en blijven in de database staan.</p>';
+                    }
+
+                    $deleteCourseModal = '<div id="deleteCourseModal" class="prep-course-modal" aria-hidden="true"><div class="prep-course-modal__backdrop" onclick="closeDeleteModal()"></div><div class="prep-course-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="deleteCourseModalTitle"><h3 id="deleteCourseModalTitle">Cursus verwijderen</h3>'.$deleteCourseModalMessage.'<div class="prep-course-modal__actions"><button type="button" class="prep-course-modal__button prep-course-modal__button--secondary" onclick="closeDeleteModal()">Annuleren</button><button type="button" class="prep-course-modal__button prep-course-modal__button--danger" onclick="submitDeleteCourse()">Cursus verwijderen</button></div></div></div>';
 
                     echo '<div class="course-info">
                             <h2>LPE voorbereidingscursus</h2>
                             <form action="'.$thisPage.'&action=update" method="POST" id="courseForm">
-                            <div>
-                                <strong>
-                                    Datum:
-                                </strong>
-                                    '.dutchTime($selectedCourse['start_date'])['date'].'
-                                    <input type="date" id="start" name="selectedDate" value="'.$datePickerValue.'" min="'.$datePickerMin.'" max="'.$datePickerMax.'" />
+                            <input type="hidden" name="courseId" value="'.$selectedCourse['id'].'">
+                            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:15px 0 25px 0;">
+                                <input type="submit" name="save" value="Cursus opslaan">
+                                <input type="button" name="deleteCourse" value="Cursus verwijderen" class="delete" onclick="openDeleteModal()" >
+                                '.$deleteCourseNotice.'
                             </div>
-                            <div>
-                                <strong>
-                                    Tijd:
-                                </strong>
-                                    '.dutchTime($selectedCourse['start_date'])['time'].'
-                                    <select id="timeSelect" name="selectedTime">';
+                            <div style="padding-bottom:20px;border-bottom:1px solid #dcdcdc;margin-bottom:20px;">
+                                <h3 style="margin-bottom:15px;">Cursusgegevens</h3>
+                                <div>
+                                    <strong>
+                                        Datum:
+                                    </strong>
+                                        '.dutchTime($selectedCourse['start_date'])['date'].'
+                                        <input type="date" id="start" name="selectedDate" value="'.$datePickerValue.'" min="'.$datePickerMin.'" max="'.$datePickerMax.'" />
+                                </div>
+                                <div>
+                                    <strong>
+                                        Tijd:
+                                    </strong>
+                                        '.dutchTime($selectedCourse['start_date'])['time'].'
+                                        <select id="timeSelect" name="selectedTime">';
                                     for ($i=8; $i < 24; $i++) { 
                                         for ($j = 0; $j <= 1; $j++) {
                                             $minutes = ($j === 0) ? '00' : '30';
@@ -281,31 +335,45 @@ else if(!empty($_GET['course'])){
                                         }
                                     }
                                     echo '
-                                    </select>
+                                        </select>
+                                </div>
                             </div>
-                            <div>
-                                <h2>Deelnemers ('.count($participantInfo).'/4)</h2>
+                            <div style="margin-top:20px;">
+                                <h3 style="margin-bottom:15px;">Deelnemers</h3>
+                                <h2>Deelnemers ('.$participantCount.'/4)</h2>
                                 '.$participants_html.'
                             </div>
-                            <input type="hidden" name="courseId" value="'.$selectedCourse['id'].'">
-                            <input type="submit" name="save" value="Opslaan">
-                            <input type="button" name="save" value="Delete" onclick="confirmDelete()" >
                             </form>
+                            '.$deleteCourseModal.'
                             
                         </div>';
                         echo '<script>
-                            function confirmDelete() {
-                                var result = confirm("Weet je zeker dat je deze voorbereidingscursus wilt verwijderen?");
-                                if (result) {
-                                    // Als de gebruiker bevestigt, wijzig de actie en de waarde van save
-                                    document.getElementById("courseForm").action = "'.$thisPage.'&action=removeCourse";
-                                    //document.getElementsByName("save")[0].value = "Delete";
-                                    // Verzend het formulier
-                                    document.forms[1].submit(); // aanpassen op basis van je formulierindex
-                                } else {
-                                    // Als de gebruiker annuleert, doe niets
+                            function openDeleteModal() {
+                                var modal = document.getElementById("deleteCourseModal");
+                                if (modal) {
+                                    modal.classList.add("is-visible");
+                                    document.body.classList.add("prep-course-modal-open");
                                 }
                             }
+
+                            function closeDeleteModal() {
+                                var modal = document.getElementById("deleteCourseModal");
+                                if (modal) {
+                                    modal.classList.remove("is-visible");
+                                    document.body.classList.remove("prep-course-modal-open");
+                                }
+                            }
+
+                            function submitDeleteCourse() {
+                                document.getElementById("courseForm").action = "'.$thisPage.'&action=removeCourse";
+                                document.getElementById("courseForm").submit();
+                            }
+
+                            document.addEventListener("keydown", function(event) {
+                                if (event.key === "Escape") {
+                                    closeDeleteModal();
+                                }
+                            });
                         </script>';
                         
                 }
@@ -358,7 +426,7 @@ else if(!empty($_GET['course'])){
                                     
                         </div>
                         <div>
-                            <button type="submit" value="Opslaan" class="save-button">Opslaan</button>
+                            <button type="submit" value="Opslaan" class="save-button">Cursus aanmaken</button>
                         </div>
                     </form>
                 </div>';
@@ -369,8 +437,25 @@ else if(!empty($_GET['course'])){
             ?>
         </div>
     </div>
-    
+    <script>
+        (function() {
+            var flashMessages = document.querySelectorAll("[data-auto-dismiss='true']");
+            if (!flashMessages.length) {
+                return;
+            }
 
+            setTimeout(function() {
+                flashMessages.forEach(function(message) {
+                    message.classList.add("is-hiding");
+                    setTimeout(function() {
+                        if (message && message.parentNode) {
+                            message.parentNode.removeChild(message);
+                        }
+                    }, 350);
+                });
+            }, 3000);
+        })();
+    </script>
 
 </div>
 

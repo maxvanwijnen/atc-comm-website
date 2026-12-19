@@ -42,6 +42,7 @@ function sendEmail ($firstName,$lastName,$email,$prepaidCode,$lang){
 	//include('mail/sendCode.php');
 
 	$mail = new PHPMailer;
+	$mail->CharSet = 'UTF-8';
 	$mail->setFrom('info@atc-comm.com', 'Richard Meinders');
 	$mail->addAddress($email, $firstName.' '.$lastName);     // Add a recipient
 

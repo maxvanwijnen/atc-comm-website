@@ -293,20 +293,60 @@ table.faq img {
 table.faq a:hover {
 	font-weight: bold;
 }
-div.actionMessage{
+.actionMessage {
     width: 100%;
-    /**background: #75B500;**/
-    color:white;
-    border-radius: 5px;
+    color: white;
+    border-radius: 14px;
     display: block;
-    padding: 10px;
-    margin-bottom: 6px;
+    padding: 16px 18px;
+    margin: 12px 0 18px 0;
+    box-shadow: 0 14px 30px rgba(17, 42, 48, 0.12);
+    line-height: 1.5;
+    font-weight: bold;
+    border-left: 6px solid rgba(255,255,255,0.35);
+    transition: opacity 0.35s ease, transform 0.35s ease, max-height 0.35s ease, margin 0.35s ease, padding 0.35s ease;
+    opacity: 1;
+    transform: translateY(0);
+    max-height: 200px;
+    overflow: hidden;
 }
-div.goodMessage{
-		background: #75B500;
+
+.goodMessage {
+	background: linear-gradient(135deg, #79bf43 0%, #5aa92f 100%);
 }
-div.errorMessage {
-	background: #a80b00;
+
+.errorMessage {
+	background: linear-gradient(135deg, #c63d2d 0%, #a80b00 100%);
+}
+
+.actionMessage.is-hiding {
+    opacity: 0;
+    transform: translateY(-8px);
+    max-height: 0;
+    margin: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.prep-course-flash-message {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.prep-course-flash-message::before {
+    content: "✓";
+    display: inline-flex;
+    width: 24px;
+    min-width: 24px;
+    height: 24px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.18);
+    font-size: 14px;
+    margin-top: 1px;
 }
 input[type=button].delete {
 	background:#CE0000;
@@ -515,6 +555,96 @@ form button:hover {
 
 }
 
+body.prep-course-modal-open {
+	overflow: hidden;
+}
+
+.prep-course-delete-notice {
+	padding: 10px 14px;
+	border: 1px solid #e2c46c;
+	border-radius: 10px;
+	background: #fff8dc;
+	display: inline-block;
+	color: #6f5500;
+	line-height: 1.5;
+}
+
+.prep-course-modal {
+	position: fixed;
+	inset: 0;
+	display: none;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+	z-index: 9999;
+}
+
+.prep-course-modal.is-visible {
+	display: flex;
+}
+
+.prep-course-modal__backdrop {
+	position: absolute;
+	inset: 0;
+	background: rgba(18, 35, 40, 0.58);
+	backdrop-filter: blur(3px);
+}
+
+.prep-course-modal__dialog {
+	position: relative;
+	z-index: 1;
+	width: min(100%, 520px);
+	background: #ffffff;
+	border-radius: 18px;
+	padding: 28px;
+	box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+}
+
+.prep-course-modal__dialog h3 {
+	margin: 0 0 14px 0;
+	font-size: 28px;
+	color: #173c43;
+}
+
+.prep-course-modal__dialog p {
+	margin: 0 0 14px 0;
+	line-height: 1.6;
+	color: #4d666c;
+}
+
+.prep-course-delete-modal-warning {
+	padding: 12px 14px;
+	background: #fff8dc;
+	border: 1px solid #e2c46c;
+	border-radius: 10px;
+	color: #6f5500 !important;
+}
+
+.prep-course-modal__actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 12px;
+	margin-top: 24px;
+	flex-wrap: wrap;
+}
+
+.prep-course-modal__button {
+	border: 0;
+	border-radius: 10px;
+	padding: 13px 18px;
+	font-weight: bold;
+	cursor: pointer;
+}
+
+.prep-course-modal__button--secondary {
+	background: #eef3f4;
+	color: #32565d;
+}
+
+.prep-course-modal__button--danger {
+	background: #ce0000;
+	color: #ffffff;
+}
 
 
 

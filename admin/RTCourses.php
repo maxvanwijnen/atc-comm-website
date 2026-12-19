@@ -288,7 +288,7 @@ else {
 }
 	</style>
 	<div class="mailChimpLinkWrapper">
-<form action="https://www.atc-comm.com/website/admin/login.php?page=rtCourseEditor" method="POST">
+<form action="http://192.168.178.56/website/admin/login.php?page=rtCourseEditor" method="POST">
 
 '.$mailChimpLinksForm.'<input type="submit" value="Opslaan" name="saveMailChimp">
 </form></div>

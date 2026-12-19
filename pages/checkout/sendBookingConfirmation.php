@@ -115,6 +115,7 @@ END:VCALENDAR";
 
    /**EMAIL to Customer**/
       $customer_mail = new PHPMailer;
+      $customer_mail->CharSet = 'UTF-8';
       $customer_mail->From = 'info@atc-comm.com';
       $customer_mail->FromName = 'Info';
       $customer_mail->AddAddress($candidate->getEmail(), $candidate->getName());  // Add a recipient
@@ -193,6 +194,7 @@ This e-mail and any attachment is intended for the addressee(s) only. If you hav
 
       /**EMAIL to atc-comm**/
       $atc_mail = new PHPMailer;
+      $atc_mail->CharSet = 'UTF-8';
       $atc_mail->From = 'info@atc-comm.com';
       $atc_mail->FromName = 'Info';
       $atc_mail->AddAddress('maxvanwijnen@gmail.com', 'Max van Wijnen');  // Add a recipient

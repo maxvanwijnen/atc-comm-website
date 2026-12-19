@@ -26,7 +26,7 @@ if ($eventId <= 0) {
 }
 
 try {
-    $eventQuery = $db->prepare('SELECT id, type, flight_rules FROM events WHERE id = ? LIMIT 1');
+    $eventQuery = $db->prepare('SELECT id, type, flight_rules, customer_id FROM events WHERE id = ? LIMIT 1');
     $eventQuery->execute(array($eventId));
     $event = $eventQuery->fetch(PDO::FETCH_ASSOC);
 
@@ -48,7 +48,7 @@ try {
         exit;
     }
 
-    $candidateQuery = $db->prepare('SELECT id, first_name, last_name, address, city, country_lic_reg FROM flight_school_customers WHERE event_id = ? ORDER BY id ASC');
+    $candidateQuery = $db->prepare('SELECT id, first_name, last_name, address, city, country_lic_reg, flight_school_id FROM flight_school_customers WHERE event_id = ? ORDER BY id ASC');
     $candidateQuery->execute(array($eventId));
     $candidates = $candidateQuery->fetchAll(PDO::FETCH_ASSOC);
 
@@ -59,6 +59,25 @@ try {
             'message' => 'Er zijn geen kandidaten gekoppeld aan dit event.'
         ));
         exit;
+    }
+
+    $flightSchoolId = (int) ($event['customer_id'] ?? 0);
+    if ($flightSchoolId <= 0 && !empty($candidates[0]['flight_school_id'])) {
+        $flightSchoolId = (int) $candidates[0]['flight_school_id'];
+    }
+
+    $flightSchoolAccountType = '';
+    $flightSchoolEmail = '';
+
+    if ($flightSchoolId > 0) {
+        $flightSchoolQuery = $db->prepare('SELECT account_type, email FROM flight_schools WHERE id = ? LIMIT 1');
+        $flightSchoolQuery->execute(array($flightSchoolId));
+        $flightSchool = $flightSchoolQuery->fetch(PDO::FETCH_ASSOC);
+
+        if ($flightSchool) {
+            $flightSchoolAccountType = trim((string) ($flightSchool['account_type'] ?? ''));
+            $flightSchoolEmail = trim((string) ($flightSchool['email'] ?? ''));
+        }
     }
 
     $note = '';
@@ -100,7 +119,7 @@ try {
         $customer = new Customer($db);
         $customer->setFirstName($candidate['first_name']);
         $customer->setLastName($candidate['last_name']);
-        $customer->setEmail('');
+        $customer->setEmail($flightSchoolAccountType === 'student' ? $flightSchoolEmail : null);
         $customer->setAddress($candidate['address']);
         $customer->setCity($candidate['city']);
         $customer->setCountry($candidate['country_lic_reg']);

@@ -183,6 +183,7 @@ if(isset($_POST['lpe_send'])){
 
 
 				$mail = new PHPMailer;
+				$mail->CharSet = 'UTF-8';
 				$mail->setFrom('info@atc-comm.com', 'Richard Meinders');
 				$mail->addAddress($_POST['email'], $_POST['firstName'].' '.$_POST['lastName']);     // Add a recipient
 				//$mail->Subject = 'Uw aanvraag voor het LPE examen';

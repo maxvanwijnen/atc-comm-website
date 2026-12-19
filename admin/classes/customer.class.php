@@ -177,18 +177,23 @@ class Customer {
 	}
 
 	private function buildMoneybirdContactPayload($customerId){
+		$contact = array(
+			'firstname' => $this->_firstName,
+			'lastname' => $this->_lastName,
+			'country' => $this->_country,
+			'address1' => $this->_address,
+			'zipcode' => $this->_zipcode,
+			'phone' => $this->_phoneNumber,
+			'city' => $this->_city,
+			'customer_id' => $customerId
+		);
+
+		if ($this->_email !== null && trim((string) $this->_email) !== '') {
+			$contact['email'] = $this->_email;
+		}
+
 		return array(
-			'contact' => array(
-				'firstname' => $this->_firstName,
-				'lastname' => $this->_lastName,
-				'email' => $this->_email,
-				'country' => $this->_country,
-				'address1' => $this->_address,
-				'zipcode' => $this->_zipcode,
-				'phone' => $this->_phoneNumber,
-				'city' => $this->_city,
-				'customer_id' => $customerId
-			)
+			'contact' => $contact
 		);
 	}
 
@@ -233,6 +238,23 @@ class Customer {
 		return array(
 			'success' => false,
 			'message' => $this->formatMoneybirdError('MoneyBird contact aanmaken mislukt', $response)
+		);
+	}
+
+	private function updateMoneybirdContact($contactId, $customerId){
+		$url = 'https://moneybird.com/api/v2/' . $this->getMoneybirdAdministrationId() . '/contacts/' . rawurlencode($contactId) . '.json';
+		$response = $this->moneybirdRequest('PATCH', $url, $this->buildMoneybirdContactPayload($customerId));
+
+		if ($response['success']) {
+			return array(
+				'success' => true,
+				'contact' => $response['data']
+			);
+		}
+
+		return array(
+			'success' => false,
+			'message' => $this->formatMoneybirdError('MoneyBird contact bijwerken mislukt', $response)
 		);
 	}
 
@@ -283,7 +305,9 @@ class Customer {
 		}
 
 		$created = false;
+		$updated = false;
 		$contact = $lookupResult['contact'];
+		$currentNotes = $this->extractMoneybirdNotes($contact);
 
 		if (!$lookupResult['found']) {
 			$createResult = $this->createMoneybirdContactByCustomerId($customerId);
@@ -295,13 +319,29 @@ class Customer {
 			}
 
 			$contact = $createResult['contact'];
+			$currentNotes = $this->extractMoneybirdNotes($contact);
 			$created = true;
+		}
+		else {
+			$updateResult = $this->updateMoneybirdContact($contact['id'], $customerId);
+			if (!$updateResult['success']) {
+				return array(
+					'success' => false,
+					'message' => $updateResult['message']
+				);
+			}
+
+			$contact = $updateResult['contact'];
+			$updatedNotes = $this->extractMoneybirdNotes($contact);
+			if (!empty($updatedNotes)) {
+				$currentNotes = $updatedNotes;
+			}
+			$updated = true;
 		}
 
 		$noteAdded = false;
 		$noteAlreadyPresent = false;
 		if (!empty($note)) {
-			$currentNotes = $this->extractMoneybirdNotes($contact);
 			if (in_array(trim($note), $currentNotes, true)) {
 				$noteAlreadyPresent = true;
 			}
@@ -317,7 +357,15 @@ class Customer {
 			}
 		}
 
-		$message = $created ? 'Klant succesvol naar MoneyBird gesynchroniseerd' : 'Klant bestaat al in MoneyBird';
+		if ($created) {
+			$message = 'Klant succesvol naar MoneyBird gesynchroniseerd';
+		}
+		elseif ($updated) {
+			$message = 'Klant succesvol bijgewerkt in MoneyBird';
+		}
+		else {
+			$message = 'Klant bestaat al in MoneyBird';
+		}
 		if ($noteAdded) {
 			$message .= ' en examenomschrijving toegevoegd';
 		}
@@ -330,6 +378,7 @@ class Customer {
 			'message' => $message,
 			'contact_id' => isset($contact['id']) ? $contact['id'] : '',
 			'created' => $created,
+			'updated' => $updated,
 			'note_added' => $noteAdded,
 			'note_already_present' => $noteAlreadyPresent
 		);
