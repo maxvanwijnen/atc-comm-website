@@ -1,4 +1,7 @@
 <?php
+require_once __DIR__ . '/auth.php';
+requireAdminAuth();
+
 $selectedType = $_GET['type'] ?? '';
 $searchQuery = trim($_GET['q'] ?? '');
 $startDate = trim($_GET['start_date'] ?? '');

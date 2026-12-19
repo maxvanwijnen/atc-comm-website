@@ -1,4 +1,7 @@
 <?php
+require_once __DIR__ . '/auth.php';
+requireAdminAuth();
+
 if(empty($_GET['lang'])){
 	$_GET['lang'] = 'nl';
 }

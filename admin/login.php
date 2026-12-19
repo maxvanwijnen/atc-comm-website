@@ -15,6 +15,12 @@ if (strpos($forwardedHost, ',') !== false) {
 }
 
 $base_url = $forwardedProto . '://' . $forwardedHost;
+
+if ($forwardedProto === 'https') {
+	ini_set('session.cookie_secure', '1');
+}
+ini_set('session.cookie_httponly', '1');
+ini_set('session.cookie_samesite', 'Lax');
 session_start();
 ob_start();
 require('../conf/db_pdo_connect.php');
@@ -38,9 +44,82 @@ $loginForm = '<div class="row">
 	<div class="col-4"></div>
 </div>';
 
+function loginAttemptsFile() {
+	return sys_get_temp_dir() . '/atc_comm_login_attempts.json';
+}
+
+function loginAttemptsLoad() {
+	$file = loginAttemptsFile();
+	if (!is_file($file)) {
+		return array();
+	}
+	$raw = @file_get_contents($file);
+	$data = $raw === false ? array() : json_decode($raw, true);
+	return is_array($data) ? $data : array();
+}
+
+function loginAttemptsSave($data) {
+	$file = loginAttemptsFile();
+	$tmp = $file . '.tmp';
+	if (@file_put_contents($tmp, json_encode($data)) !== false) {
+		@rename($tmp, $file);
+	}
+}
+
+function loginIsLocked($ip) {
+	$attempts = loginAttemptsLoad();
+	$entry = $attempts[$ip] ?? null;
+	if (!$entry) {
+		return false;
+	}
+	// Opruimen van oude data
+	if (($entry['locked_until'] ?? 0) > time()) {
+		return true;
+	}
+	if ((time() - ($entry['first'] ?? 0)) > 600) {
+		unset($attempts[$ip]);
+		loginAttemptsSave($attempts);
+	}
+	return false;
+}
+
+function loginRecordFail($ip) {
+	$attempts = loginAttemptsLoad();
+	$now = time();
+	$entry = $attempts[$ip] ?? array('count' => 0, 'first' => $now, 'locked_until' => 0);
+
+	if (($now - $entry['first']) > 600) {
+		$entry = array('count' => 0, 'first' => $now, 'locked_until' => 0);
+	}
+
+	$entry['count']++;
+	if ($entry['count'] >= 5) {
+		$entry['locked_until'] = $now + 900; // 15 minuten blokkade
+		$entry['count'] = 0;
+		$entry['first'] = $now;
+	}
+	$attempts[$ip] = $entry;
+	loginAttemptsSave($attempts);
+}
+
+function loginClearFails($ip) {
+	$attempts = loginAttemptsLoad();
+	if (isset($attempts[$ip])) {
+		unset($attempts[$ip]);
+		loginAttemptsSave($attempts);
+	}
+}
+
 function logIn($username,$password){
 	global $base_url;
 	require('../conf/db_pdo_connect.php');
+
+	$ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+	if (loginIsLocked($ip)) {
+		$msg = 'Te veel mislukte pogingen. Probeer het later opnieuw.';
+		return '<div class="loginMessage">'.$msg.'</div>';
+	}
+
 	$sql = "SELECT firstName,lastName,username FROM users WHERE username = ? AND password = ?";
 	//$sql = "SELECT * FROM users";
 
@@ -57,7 +136,9 @@ function logIn($username,$password){
 
 	if($affected_rows == 1){
 		$msg = '';
-		$_SESSION['sessionId'] = mt_rand();
+		loginClearFails($ip);
+		session_regenerate_id(true);
+		$_SESSION['sessionId'] = bin2hex(random_bytes(16));
 		$user = $stmt-> fetch(PDO::FETCH_ASSOC);
 
 
@@ -65,29 +146,10 @@ function logIn($username,$password){
 		header('Location:'.$base_url.'/website/admin/login.php');
 	}
 	else {
-			$msg = 'Gebruikersnaam / wachtwoord ongeldig';
-	}
-
-
-
-	//$usr = 'maxvanwijnen';
-	//$pwd = 'Selmersa80';
-	/**if($username == $usr AND $password == $pwd){
-		$msg = '';
-		$_SESSION['sessionId'] = mt_rand();
-		header('Location:'.$base_url.'/website/admin/login.php');
-
-	}
-	else if($username == $usr){
-		$msg = 'Ongeldig wachtwoord';
-	}
-	else if($password == $pwd){
-		$msg = 'Ongeldige gebruikersnaam';
-	}
-	else{
+		loginRecordFail($ip);
 		$msg = 'Gebruikersnaam / wachtwoord ongeldig';
 	}
-	**/
+
 	return '<div class="loginMessage">'.$msg.'</div>';
 }
 

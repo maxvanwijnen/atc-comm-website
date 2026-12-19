@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/auth.php';
+requireAdminAuth();
 
 $thisPage = 'http://192.168.178.56/website/admin/login.php?page=prepCourseLPE';
 $action = $_GET['action'] ?? '';

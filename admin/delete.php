@@ -1,4 +1,7 @@
 <?php
+require_once __DIR__ . '/auth.php';
+requireAdminAuth(true);
+
 include('conf/db_connect.php');
 //delete.php
 

@@ -2,6 +2,9 @@
 
 // GEEN spaties of enters boven deze regel!
 
+require_once __DIR__ . '/auth.php';
+requireAdminAuth(true);
+
 header('Content-Type: application/json');
 
 include 'conf/db_connect.php';

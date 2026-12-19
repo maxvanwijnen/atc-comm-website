@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/auth.php';
+requireAdminAuth();
 
 echo '<script>
 function confirmDeleteHeaderImage(id, page) {

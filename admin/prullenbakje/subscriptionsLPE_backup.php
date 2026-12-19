@@ -1,4 +1,7 @@
 <?php
+require_once __DIR__ . '/../auth.php';
+requireAdminAuth();
+
 require('../modules/PHPMailer/PHPMailerAutoload.php');
 
 date_default_timezone_set('Europe/Amsterdam');
