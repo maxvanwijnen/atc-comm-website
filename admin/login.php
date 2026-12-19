@@ -24,9 +24,10 @@ ini_set('session.cookie_samesite', 'Lax');
 session_start();
 ob_start();
 require('../conf/db_pdo_connect.php');
+require_once __DIR__ . '/totp.php';
 
 if(($_POST['logOut'] ?? '') == 'Uitloggen') {
-	unset($_SESSION['sessionId']);
+	$_SESSION = array();
 	header('Location:'.$base_url.'/website/admin/login.php');
 }
 
@@ -39,6 +40,21 @@ $loginForm = '<div class="row">
 	<li><input type="text" name="username" placeholder="Gebruikersnaam"></li>
 	<li><input type="password" name="password" placeholder="Wachtwoord"></li>
 	<li><input type="submit" value="Aanmelden" name="login"></li>
+	</form>
+	</div>
+	<div class="col-4"></div>
+</div>';
+
+$totpForm = '<div class="row">
+	<div class="col-4"></div>
+	<div class="col-4 loginForm">
+	<h2>Admin - Tweestapsverificatie</h2>
+	<p>Voer de 6-cijferige code in uit je authenticator app.</p>
+	<div class="loginMessage">%s</div>
+	<form action="'.$base_url.'/website/admin/login.php" method="POST">
+	<ul>
+	<li><input type="text" name="totp_code" placeholder="Code" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></li>
+	<li><input type="submit" value="Verifiëren" name="totp_verify"></li>
 	</form>
 	</div>
 	<div class="col-4"></div>
@@ -110,9 +126,64 @@ function loginClearFails($ip) {
 	}
 }
 
-function logIn($username,$password){
+function completeLogin($user){
 	global $base_url;
-	require('../conf/db_pdo_connect.php');
+	loginClearFails($_SERVER['REMOTE_ADDR'] ?? 'unknown');
+	session_regenerate_id(true);
+	$_SESSION = array(
+		'sessionId' => bin2hex(random_bytes(16)),
+		'name' => $user['firstName'].' '.$user['lastName'],
+		'username' => $user['username']
+	);
+	if (isset($user['id'])) {
+		$_SESSION['user_id'] = $user['id'];
+	}
+	header('Location:'.$base_url.'/website/admin/login.php');
+}
+
+function verifyUserPassword($user, $password, $db) {
+	$stored = $user['password'] ?? '';
+
+	// Legacy MD5 hashes automatisch upgraden naar bcrypt
+	if (preg_match('/^[a-f0-9]{32}$/', $stored)) {
+		if (!hash_equals($stored, md5($password))) {
+			return false;
+		}
+		$newHash = password_hash($password, PASSWORD_DEFAULT);
+		try {
+			$db->prepare('UPDATE users SET password = ? WHERE username = ?')
+				->execute(array($newHash, $user['username']));
+		} catch (Exception $e) {
+			// Hash upgrade is nice-to-have; login mag niet falen hierom
+		}
+		return true;
+	}
+
+	return password_verify($password, $stored);
+}
+
+function verifyTwoFactor() {
+	global $db;
+	$ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+	if (loginIsLocked($ip)) {
+		return 'Te veel mislukte pogingen. Probeer het later opnieuw.';
+	}
+
+	$stmt = $db->prepare('SELECT * FROM users WHERE username = ? LIMIT 1');
+	$stmt->execute(array($_SESSION['pending2fa_user']));
+	$user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+	if ($user && totpVerify($user['totp_secret'] ?? '', $_POST['totp_code'] ?? '')) {
+		completeLogin($user);
+		return '';
+	}
+
+	loginRecordFail($ip);
+	return 'Ongeldige authenticator code';
+}
+
+function logIn($username,$password){
+	global $db;
 
 	$ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
 	if (loginIsLocked($ip)) {
@@ -120,37 +191,25 @@ function logIn($username,$password){
 		return '<div class="loginMessage">'.$msg.'</div>';
 	}
 
-	$sql = "SELECT firstName,lastName,username FROM users WHERE username = ? AND password = ?";
-	//$sql = "SELECT * FROM users";
+	$stmt = $db->prepare('SELECT * FROM users WHERE username = ? LIMIT 1');
+	$stmt->execute(array($username));
+	$user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-
-	$stmt = $db->prepare($sql);
-	$stmt->execute(array($username,md5($password)));
-	//$stmt->execute();
-
-//$result = $stmt->fetchAll();
-//print_r($result);
-
-//echo 'asda';
-	$affected_rows = $stmt->rowCount();
-
-	if($affected_rows == 1){
-		$msg = '';
-		loginClearFails($ip);
-		session_regenerate_id(true);
-		$_SESSION['sessionId'] = bin2hex(random_bytes(16));
-		$user = $stmt-> fetch(PDO::FETCH_ASSOC);
-
-
-		$_SESSION['name'] = $user['firstName'].' '.$user['lastName'];
-		header('Location:'.$base_url.'/website/admin/login.php');
-	}
-	else {
+	if (!$user || !verifyUserPassword($user, $password, $db)) {
 		loginRecordFail($ip);
 		$msg = 'Gebruikersnaam / wachtwoord ongeldig';
+		return '<div class="loginMessage">'.$msg.'</div>';
 	}
 
-	return '<div class="loginMessage">'.$msg.'</div>';
+	// 2FA ingeschakeld? Eerst de authenticator code vragen
+	if (!empty($user['totp_secret'])) {
+		session_regenerate_id(true);
+		$_SESSION['pending2fa_user'] = $user['username'];
+		return '';
+	}
+
+	completeLogin($user);
+	return '';
 }
 
 
@@ -220,7 +279,9 @@ function confirmDeleteCourseDate(courseId,page){
 if(isset($_SESSION['sessionId'])){
 
 	echo '<form class="logoutButtonForm" action="'.$base_url.'/website/admin/login.php" method="POST">
-	<span class="userInfo">Welkom, '.$_SESSION['name'].'</span>	<input type="submit" value="Uitloggen" name="logOut"></form>';
+	<span class="userInfo">Welkom, '.$_SESSION['name'].'</span>
+	<a class="totpSettingsLink" href="'.$base_url.'/website/admin/login.php?page=totpSetup">Beveiliging</a>
+	<input type="submit" value="Uitloggen" name="logOut"></form>';
 
 	echo '<div class="content">';
 	if(empty($_GET['page'])){
@@ -268,6 +329,9 @@ if(isset($_SESSION['sessionId'])){
 	else if ($_GET['page'] == 'rt-training-files') {
 		include('rtTraining.php');
 	}
+	else if ($_GET['page'] == 'totpSetup') {
+		include('totpSetup.php');
+	}
 	
 	echo '</div>';
 
@@ -284,10 +348,19 @@ if(isset($_SESSION['sessionId'])){
 
 }
 else {
-	if(($_POST['login'] ?? '') == 'Aanmelden'){
-	echo logIn($_POST['username'] ?? '',$_POST['password'] ?? '');
+	$totpMsg = '';
+	if (!empty($_SESSION['pending2fa_user']) && ($_POST['totp_verify'] ?? '') == 'Verifiëren') {
+		$totpMsg = verifyTwoFactor();
 	}
-	echo $loginForm;
+	if (empty($_SESSION['pending2fa_user']) && ($_POST['login'] ?? '') == 'Aanmelden') {
+		echo logIn($_POST['username'] ?? '',$_POST['password'] ?? '');
+	}
+
+	if (!empty($_SESSION['pending2fa_user'])) {
+		echo sprintf($totpForm, htmlspecialchars($totpMsg));
+	} else {
+		echo $loginForm;
+	}
 }
 
 

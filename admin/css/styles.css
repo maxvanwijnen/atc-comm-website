@@ -117,6 +117,105 @@ body {
 	float:left;
 	margin-top:4px;
 }
+
+.totpSettingsLink {
+	float: left;
+	margin: 8px 0 0 15px;
+	color: #1696a9;
+	font-weight: bold;
+	font-size: 0.8em;
+	text-decoration: none;
+	letter-spacing: 0.05em;
+}
+
+.totpSettingsLink:hover {
+	color: #ffffff;
+	text-decoration: underline;
+}
+
+.totpSetup {
+	max-width: 560px;
+	margin: 30px auto;
+	padding: 30px;
+	background: #ffffff;
+	border: 1px solid #e0e0e0;
+	border-radius: 8px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.totpSetup h2 {
+	margin-top: 0;
+	color: #333;
+}
+
+.totpSetup p {
+	color: #555;
+	line-height: 1.5;
+}
+
+.totpSetup code {
+	background: #f4f4f4;
+	padding: 2px 6px;
+	border-radius: 4px;
+	font-size: 0.9em;
+	word-break: break-all;
+}
+
+.totpSetup form {
+	margin-top: 15px;
+}
+
+.totpSetup input[type="text"],
+.totpSetup input[type="password"] {
+	padding: 10px;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+	font-size: 1em;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.totpSetup input[type="submit"] {
+	padding: 10px 20px;
+	background: #1696a9;
+	color: #ffffff;
+	font-weight: bold;
+	border: 0;
+	border-radius: 4px;
+	cursor: pointer;
+	margin-top: 10px;
+}
+
+.totpSetup input[type="submit"]:hover {
+	background: #127a89;
+}
+
+#qrcode {
+	text-align: center;
+	margin: 20px 0;
+	padding: 15px;
+	background: #ffffff;
+	border: 1px solid #e0e0e0;
+	border-radius: 8px;
+	display: inline-block;
+}
+
+#qrcode img {
+	width: 200px;
+	height: 200px;
+}
+
+.totpBackButton {
+	display: inline-block;
+	margin-bottom: 15px;
+	color: #1696a9;
+	font-weight: bold;
+	text-decoration: none;
+}
+
+.totpBackButton:hover {
+	text-decoration: underline;
+}
 ul.mainMenu {
 	padding:0px;
 	width:600px;
